@@ -1,0 +1,52 @@
+<html>
+
+<head>
+<link rel="stylesheet" href="/static/style.css">
+</head>
+
+<body>
+
+<div class="header">
+<h1>wecome to blueapple Cloud Technologies Pvt.Ltd</h1>
+</div>
+
+<div class="login-box">
+
+<h2>Hello {{user}}</h2>
+<h3>Available Interview Slots</h3>
+
+<table border="1" style="margin:auto">
+
+<tr>
+<th>Date</th>
+<th>Slot Time</th>
+<th>Status</th>
+<th>Action</th>
+</tr>
+
+{% for slot in slots %}
+
+<tr>
+
+<td>{{slot.slot_date}}</td>
+<td>{{slot.slot_time}}</td>
+<td>{{slot.status}}</td>
+
+<td>
+{% if slot.status == 'available' %}
+<a href="/book/{{slot.id}}">Book</a>
+{% else %}
+Booked
+{% endif %}
+</td>
+
+</tr>
+
+{% endfor %}
+
+</table>
+
+</div>
+
+</body>
+</html>
